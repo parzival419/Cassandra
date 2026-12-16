@@ -38,6 +38,16 @@ quick_print(line)
 '''
 
 
+def parse_tile_entity(value: str) -> str | None:
+    """Validate a game tile and normalize its entity name."""
+    if value == "None":
+        return None
+    entity = value if "." in value else "Entities." + value
+    if entity not in _ENTITY_NAMES:
+        raise ValueError("Unrecognized tile entity.")
+    return entity
+
+
 def parse_planting_probe(
     output: str, entity: str, *, run_id: str | None = None
 ) -> PlantingObservation:
@@ -49,9 +59,7 @@ def parse_planting_probe(
     _, _, ground, occupant, cost_state, *resources = fields
     if "." not in ground:
         ground = "Grounds." + ground
-    if occupant != "None" and "." not in occupant:
-        occupant = "Entities." + occupant
-    if ground not in _GROUNDS or (occupant != "None" and occupant not in _ENTITY_NAMES):
+    if ground not in _GROUNDS:
         raise ValueError("Planting probe reported an unrecognized tile state.")
     if cost_state not in {"unknown", "known"} or (cost_state == "unknown" and resources):
         raise ValueError("Planting probe reported an invalid cost state.")
@@ -69,7 +77,7 @@ def parse_planting_probe(
             raise ValueError(f"Invalid planting amounts for {item}.")
         cost[item], inventory[item] = amounts
     return PlantingObservation(
-        ground, None if occupant == "None" else occupant,
+        ground, parse_tile_entity(occupant),
         cost if cost_state == "known" else None, inventory,
     )
 

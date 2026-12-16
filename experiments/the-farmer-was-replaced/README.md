@@ -92,3 +92,43 @@ record. The verifier ignores output belonging to other run IDs.
 Live validation covered a blocked carrot probe on occupied grassland, an allowed
 probe on empty soil, and a planting whose return value and observed tile both
 confirmed a carrot.
+
+## Record and compare carrot runs
+
+Generate a read-only probe, run the printed code once in a separate game
+script, then save the evidence before the next script replaces the log.
+
+```powershell
+$gameOutput = "$env:USERPROFILE\AppData\LocalLow\TheFarmerWasReplaced\TheFarmerWasReplaced\output.txt"
+$first = [guid]::NewGuid().ToString("N")
+python -m cassandra.environments.farmer_runs source $first
+# Run the printed probe in the game.
+python -m cassandra.environments.farmer_runs record $first $gameOutput
+$second = [guid]::NewGuid().ToString("N")
+python -m cassandra.environments.farmer_runs source $second
+# Run the second probe in the game.
+python -m cassandra.environments.farmer_runs record $second $gameOutput
+python -m cassandra.environments.farmer_runs compare $first $second
+```
+
+For a supervised carrot trial after checking the tile, append `--trial` to
+both source and record with a fresh ID. Running that generated script can
+plant one carrot. It prints the probe and result together. Preflight is
+reconstructed from the probe. The outcome comes from the game result.
+The game script checks conditions again before planting, so the observed
+outcome can legitimately differ from the reconstructed preflight.
+
+The recorder rejects duplicate evidence and existing IDs. It saves schema
+version 1 JSON files in the Git-ignored `artifacts/farmer/runs` directory
+on a filesystem supporting hard links. Each file retains the matching tagged
+lines, structured observation, decision, outcome and UTC recording time.
+Keep these files locally and review their contents before sharing.
+
+Comparison validates both records against their saved evidence and the
+current planting rules. It rejects incomplete, unversioned or unsupported
+records. An empty object (`{}`) means the observations, preflight decisions,
+blockers, outcomes and resulting tiles match. Only changed fields appear.
+Run IDs, recording times and evidence text are excluded from the differences.
+
+Automated tests use synthetic game output. Live validation of the full
+tagged recording and comparison workflow is still pending.
