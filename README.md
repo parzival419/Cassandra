@@ -1,4 +1,23 @@
-# Cassandra
+<h1 align="center">
+  <img src="docs/branding/cassandra.svg" width="100%" alt="Cassandra — Behavioral AI Research Framework by Stage One Cloud">
+</h1>
+
+<p align="center">
+  <a href="LICENSE"><img src="docs/branding/license.svg" alt="License: Apache 2.0"></a>
+  <a href="INSTALL.md"><img src="docs/branding/python.svg" alt="Verified Python version: 3.12.10"></a>
+  <a href="INSTALL.md#optional-integrations"><img src="docs/branding/ollama.svg" alt="Ollama: optional"></a>
+  <a href="#offline-software-verification"><img src="docs/branding/tests.svg" alt="Regression baseline: 263 passed at 1ee1d00"></a>
+</p>
+
+<p align="center">
+  <a href="#getting-started"><strong>Get started</strong></a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#verified-research-findings">Research findings</a> ·
+  <a href="#privacy-and-security-by-design">Privacy</a> ·
+  <a href="#contributions-and-licensing">Contribute</a>
+</p>
+
+---
 
 Cassandra is an open-source behavioral AI research framework developed by **Stage One Cloud**. It gives researchers a way to vary what a model can observe, what context it receives and how its proposed actions are checked. Developers can inspect the evidence behind each trial, including failures.
 
@@ -6,7 +25,7 @@ Cassandra currently supports repeatable model experiments and supervised interac
 
 ## Core research question
 
-> How much of an AI system's capability comes from the model itself, and how much comes from the architecture surrounding it?
+> **How much of an AI system's capability comes from the model itself, and how much comes from the architecture surrounding it?**
 
 One way to investigate this question is to hold the model and task constant, change one part of the surrounding software, and compare outcomes. For example, does adding an example to a prompt improve accuracy? Does checking the environment before an action prevent avoidable failures?
 

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 288" width="1200" height="288" role="img" aria-labelledby="title desc">
+  <title id="title">Cassandra</title>
+  <desc id="desc">Stage One Cloud behavioral AI research framework. A violet eye with orbital rings on a midnight grid.</desc>
+  <defs>
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M72 0H0V72" fill="none" stroke="#272d44" stroke-width="1.2"/>
+    </pattern>
+    <radialGradient id="halo">
+      <stop stop-color="#6251bc" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#302764" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2="1" y2="1">
+      <stop stop-color="#c9c2ff"/>
+      <stop offset=".54" stop-color="#9286fc"/>
+      <stop offset="1" stop-color="#71cded"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="288" fill="#0d1019"/>
+  <rect width="1200" height="288" fill="url(#grid)"/>
+  <ellipse cx="180" cy="144" rx="260" ry="225" fill="url(#halo)"/>
+  <g transform="translate(180 144)" fill="none">
+    <g stroke="#756abb" stroke-width="1.2">
+      <circle r="108" opacity=".42"/>
+      <ellipse rx="136" ry="89" opacity=".65"/>
+      <path d="M-152 0h304M0 -119v238" opacity=".5"/>
+      <path d="M-6 -108h12M-6 108h12M-136 -6v12M136 -6v12"/>
+    </g>
+    <path d="M-122 0Q0 -124 122 0Q0 124 -122 0Z" fill="#151832" stroke="url(#rim)" stroke-width="3"/>
+    <circle r="51" stroke="#6258b5" stroke-width="1.5"/>
+    <circle r="43" stroke="#a598ff" stroke-width="5" stroke-dasharray="1.5 6.005"/>
+    <circle r="34" stroke="url(#rim)" stroke-width="2.5" fill="#29235b"/>
+    <circle r="21" fill="#090c1c" stroke="#756abb"/>
+    <circle r="9" fill="#b7aeff"/>
+    <circle cx="13" cy="-13" r="5" fill="#fff"/>
+    <circle cx="-88" cy="-68" r="4" fill="#c0baff"/>
+    <circle cx="108" cy="54" r="4" fill="#83d7f6"/>
+  </g>
+  <path d="M351 48v192" stroke="#554888"/>
+  <g text-anchor="middle">
+    <text x="764" y="74" fill="#a9cdf6" font-family="Arial, sans-serif" font-size="20" font-weight="bold" letter-spacing="5">STAGE ONE CLOUD</text>
+    <text x="764" y="171" fill="#f4f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="98" font-weight="bold" letter-spacing="4">CASSANDRA</text>
+    <text x="764" y="229" fill="#c1b9ff" font-family="Georgia, 'Times New Roman', serif" font-size="35" font-style="italic" letter-spacing="1">Behavioral AI Research Framework</text>
+  </g>
+</svg>
