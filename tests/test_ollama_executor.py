@@ -31,7 +31,7 @@ class OllamaExecutorTests(unittest.TestCase):
 
     def setUp(self) -> None:
         self.executor = OllamaExecutor(
-            base_url="http://192.168.1.102:11434",
+            base_url="http://192.0.2.1:11434",
             model="qwen3:8b",
         )
 

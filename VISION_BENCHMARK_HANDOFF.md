@@ -33,8 +33,8 @@ Pass the returned run directory to `score_vision_run(run_dir)`. Scoring requires
 ## Verification and next step
 
 - **197 tests passed.** Benchmark tests verified incorrect-answer scoring, differentiation of failure and incomplete states, and read-only scoring.
-- A live run on Mercury with `qwen3-vl:8b-instruct` correctly identified a synthetic red image in both prompt conditions. The image smoke run is `artifacts/research/run-_7be70kl`.
-- The first manifest-driven baseline ran on Mercury with `qwen3-vl:8b-instruct` on December 11, 2026. It scored 8/8 in control and 8/8 in contextual, with no failed or incomplete trials. The local report is `artifacts/color-baseline-dec11.json` and the saved run is `artifacts/research-dec11/run-v4opa9vi`.
+- A live run on a research workstation with `qwen3-vl:8b-instruct` correctly identified a synthetic red image in both prompt conditions. The image smoke run is `artifacts/research/run-_7be70kl`.
+- The first manifest-driven baseline ran on a research workstation with `qwen3-vl:8b-instruct` on December 11, 2026. It scored 8/8 in control and 8/8 in contextual, with no failed or incomplete trials. The local report is `artifacts/color-baseline-dec11.json` and the saved run is `artifacts/research-dec11/run-v4opa9vi`.
 
 ## Run the color baseline
 

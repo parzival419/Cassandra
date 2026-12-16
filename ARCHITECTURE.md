@@ -85,7 +85,46 @@ Return Structured Data
 | Sensor | Purpose | Status |
 |---------|---------|--------|
 | TimeSensor | Collect UTC timestamp and timezone | ✅ Working |
-| ClipboardSensor | Capture clipboard contents | ✅ Working |
+| ClipboardSensor | Read clipboard text | Opt-in |
+| WindowSensor | Read the active window title, handle and bounds | Opt-in |
+| ScreenshotSensor | Save all displays as a PNG | Opt-in |
+
+## Observation privacy and retention
+
+`python -m cassandra` runs only the time sensor in memory. It prints a
+status summary and neither reads previous observations nor saves new ones.
+Flags apply to one invocation and can be combined.
+
+| Option | Effect |
+| --- | --- |
+| `--clipboard` | Read current clipboard text, which may contain credentials. |
+| `--window-title` | Collect active window details, including document names. |
+| `--screenshot` | Capture every display. Requires `--persist` because the sensor writes a PNG. |
+| `--persist` | Write observation JSON and use the latest two saved observations for evaluation and behavior history. Enables no additional sensors. |
+| `--show-details` | Print the raw observation, including errors, and any evaluation and episode details. Previous records may appear in output. |
+
+For example, `python -m cassandra --window-title --persist` tracks window
+changes without printing titles. Only use sensitive sensors with permission.
+Screenshots can include clipboard or window content visible on screen even
+when those separate sensors are disabled.
+
+From the working directory, Cassandra writes under `artifacts/` in
+`observations/`, `screenshots/`, `timelines/` and `episodes/`. Saved
+data is unencrypted and may include raw sensor values, paths and errors.
+History can include earlier runs with different options. No automatic expiry
+applies. Restrict access and manually remove unwanted captures, derived
+records and terminal logs. Git ignore rules do not secure existing files.
+
+These controls apply to the observation CLI. Direct sensor calls and
+separate research commands retain their own storage behavior. Benchmark
+runs may store prompts, endpoints and raw responses. Use trusted endpoints.
+The Farmer utility in `experiments/the-farmer-was-replaced/automation/observation.py`
+requires `--window-title --screenshot --persist` to search visible window
+titles, reposition the game and save captures under the experiment's
+`screenshots/` and `logs/observations/` directories. Its fallback can capture
+overlapping windows. Use `--show-details` only in a private terminal.
+The adjacent `window_controller.py` requires `--show-window-titles` to
+enumerate and print visible window titles.
 
 ---
 
@@ -121,8 +160,8 @@ Because the schema is fixed, new sensors can be added without changing the overa
 | Sensor Registry | ✅ Working |
 | Time Sensor | ✅ Working |
 | Clipboard Sensor | ✅ Working |
-| Window Sensor | 📋 Planned |
-| Screenshot Sensor | 📋 Planned |
+| Window Sensor | Opt-in |
+| Screenshot Sensor | Opt-in |
 | OCR Sensor | 📋 Planned |
 | State Tracking | 📋 Planned |
 | Replay System | 📋 Planned |
@@ -179,8 +218,8 @@ The Observation Engine should not require modification.
 
 - ✅ Time Sensor
 - ✅ Clipboard Sensor
-- ⬜ Window Sensor
-- ⬜ Screenshot Sensor
+- ✅ Window Sensor
+- ✅ Screenshot Sensor
 - ⬜ OCR Sensor
 
 ---

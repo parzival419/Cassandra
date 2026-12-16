@@ -1,5 +1,7 @@
 ﻿from __future__ import annotations
 
+import argparse
+
 import win32gui
 
 
@@ -21,6 +23,10 @@ def list_visible_windows() -> list[str]:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("--show-window-titles", action="store_true", required=True,
+                        help="Read and print titles of all visible desktop windows")
+    parser.parse_args()
     print("Visible windows:")
     print("-" * 60)
 

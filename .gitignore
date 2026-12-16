@@ -15,6 +15,17 @@ knowledge/embeddings/
 
 # Environment
 .env
+.env.*
+!.env.example
+*.env
+.envrc
+.aws/
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+settings.local.json
 
 # OS Files
 Thumbs.db
@@ -22,3 +33,17 @@ Thumbs.db
 
 # Runtime artifacts
 artifacts/
+.pytest_cache/
+screenshots/
+captures/
+observations/
+clipboard/
+*.jsonl
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.bmp
+/*clipboard*.txt
+/*capture*.json
+/*observation*.json

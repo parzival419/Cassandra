@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import ctypes
 import hashlib
 import json
@@ -23,9 +24,7 @@ WINDOW_TITLE_FRAGMENT = "TheFarmerWasReplaced"
 
 EXPERIMENT_NAME = "the-farmer-was-replaced"
 
-EXPERIMENT_ROOT = Path(
-    r"C:\Projects\Cassandra\experiments\the-farmer-was-replaced"
-)
+EXPERIMENT_ROOT = Path(__file__).resolve().parents[1]
 
 SCREENSHOT_DIRECTORY = EXPERIMENT_ROOT / "screenshots"
 OBSERVATION_DIRECTORY = EXPERIMENT_ROOT / "logs" / "observations"
@@ -591,8 +590,19 @@ class ObservationEngine:
 # ============================================================
 
 def main() -> None:
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("--window-title", action="store_true", help="Search visible window titles")
+    parser.add_argument("--screenshot", action="store_true", help="Position and capture the game window")
+    parser.add_argument("--persist", action="store_true", help="Save the PNG and observation metadata")
+    parser.add_argument("--show-details", action="store_true", help="Print raw observation details")
+    args = parser.parse_args()
+    if not (args.window_title and args.screenshot and args.persist):
+        parser.error("Game capture requires --window-title --screenshot --persist")
     engine = ObservationEngine()
     observation = engine.capture()
+    if not args.show_details:
+        print("Observation saved." if observation.capture_success else "Observation capture failed.")
+        return
 
     print()
     print(json.dumps(asdict(observation), indent=2))

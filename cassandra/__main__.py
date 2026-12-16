@@ -1,7 +1,8 @@
-"""Command-line entry point for Cassandra. test"""
+"""Observe time by default. Desktop collection, storage and display are opt-in."""
 
 from __future__ import annotations
 
+import argparse
 from pprint import pprint
 
 from cassandra.about import APP_NAME, DESCRIPTION, VERSION
@@ -36,15 +37,20 @@ from cassandra.observation.sensors import (
 )
 
 
-def build_sensor_registry() -> SensorRegistry:
-    """Build the default observation sensor profile."""
+def build_sensor_registry(
+    *, window_title: bool = False, screenshot: bool = False, clipboard: bool = False
+) -> SensorRegistry:
+    """Instantiate only the requested sensors."""
 
     registry = SensorRegistry()
 
     registry.register(TimeSensor())
-    registry.register(WindowSensor())
-    registry.register(ScreenshotSensor())
-    registry.register(ClipboardSensor())
+    if window_title:
+        registry.register(WindowSensor())
+    if screenshot:
+        registry.register(ScreenshotSensor())
+    if clipboard:
+        registry.register(ClipboardSensor())
 
     return registry
 
@@ -90,6 +96,7 @@ def print_evaluation_result(
 
 def update_behavior_timeline(
     evaluation_result: EvaluationResult,
+    *, show_details: bool = False,
 ) -> None:
     """Add evaluation findings to persistent behavioral memory."""
 
@@ -104,6 +111,8 @@ def update_behavior_timeline(
     )
 
     timeline_path = timeline_store.save(timeline)
+    if not show_details:
+        return
 
     print()
     print(f"Behavior timeline saved: {timeline_path}")
@@ -114,7 +123,7 @@ def update_behavior_timeline(
     )
 
 
-def print_behavior_episodes() -> None:
+def print_behavior_episodes(*, show_details: bool = False) -> None:
     """Build, persist, and print classified behavioral episodes."""
 
     timeline_store = TimelineStore()
@@ -125,6 +134,8 @@ def print_behavior_episodes() -> None:
 
     episode_store = EpisodeStore()
     episode_path = episode_store.save(episodes)
+    if not show_details:
+        return
 
     print()
     print("Behavior Episodes")
@@ -196,8 +207,16 @@ def print_behavior_episodes() -> None:
     )
 
 
-def main() -> None:
-    """Capture, persist, compare, evaluate, and remember behavior."""
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--clipboard", action="store_true", help="Read clipboard text")
+    parser.add_argument("--window-title", action="store_true", help="Read active window title and bounds")
+    parser.add_argument("--screenshot", action="store_true", help="Save all displays as PNG (requires --persist)")
+    parser.add_argument("--persist", action="store_true", help="Store observations and update local behavior history")
+    parser.add_argument("--show-details", action="store_true", help="Print raw observation and history details")
+    args = parser.parse_args(argv)
+    if args.screenshot and not args.persist:
+        parser.error("--screenshot requires --persist because screenshots are saved to disk")
 
     print(f"{APP_NAME} v{VERSION}")
     print(DESCRIPTION)
@@ -208,14 +227,16 @@ def main() -> None:
         type="simulated",
     )
 
-    sensor_registry = build_sensor_registry()
+    sensor_registry = build_sensor_registry(
+        window_title=args.window_title, screenshot=args.screenshot, clipboard=args.clipboard
+    )
 
     print(f"Environment : {environment.name}")
     print(f"Sensors     : {len(sensor_registry)}")
     print()
 
     for sensor in sensor_registry:
-        print(f"✓ {sensor.name}")
+        print(f"- {sensor.name}")
 
     print()
     print("Collecting observation...\n")
@@ -226,22 +247,18 @@ def main() -> None:
     )
 
     observation = observation_engine.observe()
+    print(f"Successful sensors: {len(observation.sensors)} of {len(sensor_registry)}")
+    if args.show_details:
+        pprint(observation.to_dict(), sort_dicts=False)
+    if not args.persist:
+        return
 
     observation_store = ObservationStore()
     observation_path = observation_store.save(
         observation
     )
 
-    pprint(
-        observation.to_dict(),
-        sort_dicts=False,
-    )
-
-    print()
-    print(
-        f"Observation saved: "
-        f"{observation_path}"
-    )
+    print(f"Observation saved: {observation_path}" if args.show_details else "Observation saved.")
 
     try:
         previous, current = observation_store.latest_two()
@@ -268,15 +285,10 @@ def main() -> None:
         difference,
     )
 
-    print_evaluation_result(
-        evaluation_result
-    )
-
-    update_behavior_timeline(
-        evaluation_result
-    )
-
-    print_behavior_episodes()
+    if args.show_details:
+        print_evaluation_result(evaluation_result)
+    update_behavior_timeline(evaluation_result, show_details=args.show_details)
+    print_behavior_episodes(show_details=args.show_details)
 
 
 if __name__ == "__main__":
