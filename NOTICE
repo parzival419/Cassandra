@@ -1,0 +1,16 @@
+Cassandra behavioral AI research framework
+Copyright 2026 Stage One Cloud.
+
+Stage One Cloud licenses its original contributions to this framework
+under the Apache License, Version 2.0 (see LICENSE).
+SPDX-License-Identifier: Apache-2.0
+
+Third-party materials
+
+The Farmer Was Replaced screenshots depict third-party game content.
+The planting rules in cassandra/environments/farmer_rules.py summarize
+the game's generated API reference. Stage One Cloud does not grant rights
+to third-party game content, artwork, or documentation.
+
+External dependencies, model services, and model weights remain subject
+to their respective licenses.
