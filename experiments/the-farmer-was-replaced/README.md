@@ -130,5 +130,14 @@ records. An empty object (`{}`) means the observations, preflight decisions,
 blockers, outcomes and resulting tiles match. Only changed fields appear.
 Run IDs, recording times and evidence text are excluded from the differences.
 
-Automated tests use synthetic game output. Live validation of the full
-tagged recording and comparison workflow is still pending.
+Automated tests use synthetic game output. In the supervised
+[Farmer Trial 001](../farmer/experiment.md#live-results), Cassandra reconstructed
+and compared six live schema v1 records. The guarded script planted on empty
+soil and reported a block on occupied soil. Independent follow-up probes
+confirmed a carrot after each intervention. Hay and wood each decreased by
+512 after planting and showed no net change after the block.
+
+For this comparison, use a fresh read-only probe after each intervention.
+Compare its `occupant` and `inventory` with the trial's initial observation.
+A probe-only record has no `tile_after` measurement. A blocked result describes
+the guard outcome without independently counting calls to `plant()`.

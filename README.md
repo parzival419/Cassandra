@@ -111,7 +111,9 @@ Both conditions reached the maximum score. This [baseline](VISION_BENCHMARK_HAND
 
 ### Supervised live game trial
 
-The planting check blocked a request on occupied grassland and allowed one on empty soil. A human started the planting script. Cassandra verified that `plant()` returned success and that the game reported a carrot on the tile. The full tagged recording and comparison workflow still awaits live validation.
+In [Farmer Trial 001](experiments/farmer/experiment.md#live-results), an operator ran the guarded script on empty soil and again with a carrot present. The first run planted a carrot. The guard blocked the second intervention. Separate read-only probes confirmed a carrot after each run. Hay and wood each fell by 512 after planting and stayed unchanged across the blocked intervention.
+
+Cassandra reconstructed and compared six live schema v1 records. These findings cover one supervised carrot trial. Repeated trials and other crops remain untested in this workflow.
 
 ### Offline software verification
 
