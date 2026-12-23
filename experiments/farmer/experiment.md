@@ -10,6 +10,34 @@ approaches iterative programming tasks, responds to environmental
 feedback, adapts after unsuccessful attempts, and uses previous
 experience when making future decisions.
 
+## Live results
+
+On December 22, 2026, Farmer Trial 001 tested the rule-based planting
+workflow under human supervision. The first two probes found two blockers
+on occupied grassland and none on empty soil. The operator then ran two
+guarded interventions, each followed by a separate read-only probe.
+
+| Starting tile | Preflight | Game result | Follow-up occupant | Net hay change | Net wood change |
+| --- | --- | --- | --- | ---: | ---: |
+| Empty soil | Allowed | Planted | Carrot | -512 | -512 |
+| Soil with a carrot | Blocked | Blocked | Carrot | 0 | 0 |
+
+The first result reported a successful planting and a carrot on the tile.
+The inventory decreases matched the reported cost. With the carrot present,
+the guard reported a block. Both follow-up probes agreed on occupancy,
+inventory and the reason for blocking another planting.
+
+Cassandra validated six schema v1 records by reconstructing each observation
+and decision from tagged output and comparing the saved runs. See the
+[recording procedure](../the-farmer-was-replaced/README.md#record-and-compare-carrot-runs).
+
+### Limits and open questions
+
+Inventory differences measure net changes. The trial did not independently
+count calls to `plant()`. The operator ran the scripts manually. Learning,
+repeatability across trials and performance on other crops remain open
+questions. The broader mission below is a research goal.
+
 ## Mission
 
 Build and maintain the largest sustainable farm possible.
